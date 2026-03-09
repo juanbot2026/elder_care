@@ -73,10 +73,9 @@ RSpec.describe "Api::Appointments", type: :request do
 
   describe "DELETE /api/appointments/:id" do
     it "deletes an appointment" do
-      expect {
-        delete "/api/appointments/#{appointment.id}", headers: headers
-      }.to change(Appointment, :count).by(-1)
+      delete "/api/appointments/#{appointment.id}", headers: headers
       expect(response).to have_http_status(:no_content)
+      expect(Appointment.exists?(appointment.id)).to be false
     end
   end
 

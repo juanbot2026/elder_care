@@ -73,10 +73,9 @@ RSpec.describe "Api::Contacts", type: :request do
 
   describe "DELETE /api/contacts/:id" do
     it "deletes a contact" do
-      expect {
-        delete "/api/contacts/#{contact.id}", headers: headers
-      }.to change(Contact, :count).by(-1)
+      delete "/api/contacts/#{contact.id}", headers: headers
       expect(response).to have_http_status(:no_content)
+      expect(Contact.exists?(contact.id)).to be false
     end
   end
 
