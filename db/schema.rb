@@ -10,16 +10,20 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_09_214330) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_09_215346) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
   create_table "appointments", force: :cascade do |t|
     t.datetime "created_at", null: false
+    t.date "date"
+    t.string "doctor_name"
     t.bigint "elder_id", null: false
     t.string "location"
     t.text "notes"
+    t.boolean "reminder_sent"
     t.datetime "scheduled_at"
+    t.string "time"
     t.string "title"
     t.datetime "updated_at", null: false
     t.index ["elder_id"], name: "index_appointments_on_elder_id"
@@ -38,10 +42,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_09_214330) do
   end
 
   create_table "contacts", force: :cascade do |t|
+    t.text "address"
     t.datetime "created_at", null: false
     t.bigint "elder_id", null: false
     t.string "email"
+    t.boolean "is_emergency_contact"
     t.string "name"
+    t.text "notes"
     t.string "phone"
     t.string "relationship"
     t.datetime "updated_at", null: false
@@ -60,12 +67,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_09_214330) do
   end
 
   create_table "medications", force: :cascade do |t|
+    t.boolean "active"
     t.datetime "created_at", null: false
     t.string "dosage"
     t.bigint "elder_id", null: false
+    t.date "end_date"
     t.string "frequency"
     t.text "instructions"
     t.string "name"
+    t.date "start_date"
     t.datetime "updated_at", null: false
     t.index ["elder_id"], name: "index_medications_on_elder_id"
   end

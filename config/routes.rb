@@ -5,6 +5,16 @@ Rails.application.routes.draw do
     post "auth/login", to: "auth#login"
     post "auth/register", to: "auth#register"
 
+    # Flat routes - medications
+    resources :medications, only: [:index, :create, :show, :update, :destroy]
+    
+    # Flat routes - appointments  
+    resources :appointments, only: [:index, :create, :show, :update, :destroy]
+    
+    # Flat routes - contacts
+    resources :contacts, only: [:index, :create, :show, :update, :destroy]
+
+    # Nested routes (require elder_id)
     resources :elders do
       resources :medications
       resources :appointments
