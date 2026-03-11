@@ -1,0 +1,1 @@
+ /Users/nicolasserrat/Dev/Personal/elder_care/.dart_tool/flutter_build/0022b64dd9e4b4cafb156f7c4736b3b0/dart_build_result.json:  /Users/nicolasserrat/Dev/Personal/elder_care/.dart_tool/package_config.json /Users/nicolasserrat/Dev/Personal/elder_care/pubspec.yaml /opt/homebrew/share/flutter/bin/cache/dart-sdk/version

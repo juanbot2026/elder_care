@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'screens/login_screen.dart';
-import 'screens/home_screen.dart';
+import 'screens/elder_list_screen.dart';
+import 'screens/elder_detail_screen.dart';
+import 'screens/elder_form_screen.dart';
 
 void main() {
   runApp(const ElderCareApp());
@@ -16,8 +18,30 @@ final GoRouter router = GoRouter(
       builder: (context, state) => const LoginScreen(),
     ),
     GoRoute(
+      path: '/',
+      builder: (context, state) => const ElderListScreen(),
+    ),
+    GoRoute(
       path: '/home',
-      builder: (context, state) => const HomeScreen(),
+      builder: (context, state) => const ElderListScreen(),
+    ),
+    GoRoute(
+      path: '/elder/add',
+      builder: (context, state) => const ElderFormScreen(),
+    ),
+    GoRoute(
+      path: '/elder/:id',
+      builder: (context, state) {
+        final id = int.parse(state.pathParameters['id']!);
+        return ElderDetailScreen(elderId: id);
+      },
+    ),
+    GoRoute(
+      path: '/elder/:id/edit',
+      builder: (context, state) {
+        final id = int.parse(state.pathParameters['id']!);
+        return ElderFormScreen(elderId: id);
+      },
     ),
   ],
 );
